@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Logout Sederhana</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Form Login -->
+<div class="container" id="loginForm">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Masukkan Nama" required>
+    <input type="text" id="region" placeholder="Daerah Asal" required>
+    <button onclick="login()">Login</button>
+</div>
+
+<!-- Dashboard setelah login -->
+<div class="container" id="dashboard">
+    <h2>Selamat Datang, <span id="displayName"></span>!</h2>
+    <p>Daerah Asal Anda: <span id="displayRegion"></span></p>
+    <button onclick="logout()">Logout</button>
+</div>
+
+<script>
+function login() {
+    const name = document.getElementById('username').value.trim();
+    const region = document.getElementById('region').value.trim();
+
+    if(name === "" || region === "") {
+        alert("Silakan isi Nama dan Daerah Asal.");
+        return;
+    }
+
+    document.getElementById('loginForm').style.display = 'none';
+    document.getElementById('dashboard').style.display = 'block';
+    document.getElementById('displayName').innerText = name;
+    document.getElementById('displayRegion').innerText = region;
+}
+
+function logout() {
+    document.getElementById('dashboard').style.display = 'none';
+    document.getElementById('loginForm').style.display = 'block';
+    document.getElementById('username').value = "";
+    document.getElementById('region').value = "";
+}
+</script>
+
+</body>
+</html>
